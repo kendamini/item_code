@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030b18">
+<title>鲸灵 JING · DeepSeek 鲸鱼娘 | 数字人 Demo 0.2</title>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="vrm-loading">
+<div id="app">
+  <div class="water" aria-hidden="true">
+    <div class="beam beam-a"></div>
+    <div class="beam beam-b"></div>
+    <div class="beam beam-c"></div>
+    <div class="caustic caustic-a"></div>
+    <div class="caustic caustic-b"></div>
+  </div>
+
+  <div class="stage-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 38" aria-hidden="true">
+        <defs>
+          <linearGradient id="bm" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8fe7ff"/><stop offset=".55" stop-color="#4d6bfe"/><stop offset="1" stop-color="#2a46c8"/>
+          </linearGradient>
+        </defs>
+        <path d="M3 21C3 11 12 4 23 4c9 0 15 5 17 12 4-1 6-5 6-9 3 5 2 12-3 16 3 1 5 3 6 6-4 2-8 1-11-1-4 5-10 8-18 8C10 36 3 30 3 21Z" fill="url(#bm)"/>
+        <circle cx="33" cy="14" r="2.4" fill="#04142e"/>
+        <path d="M12 24c4 3 9 4 14 2" stroke="#dff8ff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <div class="brand-copy">
+        <div class="brand-name">鲸灵 <span>JING</span></div>
+        <div class="brand-sub">DEEPSEEK 人形化鲸鱼娘 · DIGITAL HUMAN 0.2</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="engine-pill" id="enginePill">
+        <span class="engine-dot"></span>
+        <span id="engineLabel">本地对话引擎</span>
+      </div>
+      <button class="icon-btn" id="btnVoice" title="语音合成开关" aria-label="语音合成开关">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="wave1" d="M16 8.5c1.4 1 2 2.2 2 3.5s-.6 2.5-2 3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/><path class="wave2" d="M18.7 6c2.3 1.7 3.3 3.7 3.3 6s-1 4.3-3.3 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <button class="ghost-btn" id="btnPanel" aria-label="打开舞台控制">
+        舞台控制
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="pipeline" aria-label="对话认知链路">
+    <div class="pipe-step" data-step="hear">
+      <div class="pipe-rail"><span class="pipe-dot"></span><span class="pipe-line"></span></div>
+      <div class="pipe-copy">
+        <div class="pipe-title"><b>听见</b><em>ASR</em></div>
+        <div class="pipe-val" id="pipeHear">等待声音</div>
+      </div>
+    </div>
+    <div class="pipe-step" data-step="understand">
+      <div class="pipe-rail"><span class="pipe-dot"></span><span class="pipe-line"></span></div>
+      <div class="pipe-copy">
+        <div class="pipe-title"><b>理解</b><em>INTENT</em></div>
+        <div class="pipe-val" id="pipeUnderstand">待理解</div>
+      </div>
+    </div>
+    <div class="pipe-step" data-step="reply">
+      <div class="pipe-rail"><span class="pipe-dot"></span></div>
+      <div class="pipe-copy">
+        <div class="pipe-title"><b>回应</b><em>TTS</em></div>
+        <div class="pipe-val" id="pipeReply">待回应</div>
+      </div>
+    </div>
+    <div class="pipe-caption">VOICE → TEXT → INTENT → REPLY</div>
+  </aside>
+
+  <main class="stage">
+    
+    <div class="halo" aria-hidden="true">
+      <div class="halo-glow"></div>
+      <div class="halo-ring halo-r1"></div>
+      <div class="halo-ring halo-r2"></div>
+      <svg class="halo-text" viewBox="0 0 640 640">
+        <defs>
+          <path id="haloPath" d="M320,320 m-286,0 a286,286 0 1,1 572,0 a286,286 0 1,1 -572,0"/>
+        </defs>
+        <text>
+          <textPath href="#haloPath" startOffset="0%">DEEPSEEK · WHALE · DIGITAL HUMAN · 001 · 鲸灵 · </textPath>
+        </text>
+      </svg>
+    </div>
+
+    <div class="vrm-stage on" id="vrmStage">
+      <canvas id="vrmCanvas" role="img" aria-label="鲸灵 3D 角色（可在舞台控制中用键盘切换情绪与动作）"></canvas>
+      <div class="vrm-loading" id="vrmLoading">
+        <span class="vrm-spinner"></span>
+        <b>正在加载鲸鱼娘 VRM</b>
+        <em id="vrmProgress">0%</em>
+      </div>
+    </div>
+
+    <div class="nameplate">
+      <div class="np-kicker">DIGITAL HUMAN · 001</div>
+      <div class="np-name">鲸灵<span>JING</span></div>
+      <div class="np-role">DeepSeek 鲸鱼娘 · 深海对话体</div>
+      <div class="np-state"><span class="dot"></span><span id="moodLabel">平静</span></div>
+    </div>
+
+    <div class="hint" id="hint">
+      <span class="hint-dot"></span>
+      点击她 · 摸摸头
+    </div>
+  </main>
+
+  <section class="speech" id="speech" role="button" tabindex="0" aria-live="polite" aria-label="鲸灵回复，按回车或空格可打断" title="点击气泡可打断">
+    <div class="speech-head">
+      <span class="speech-name">鲸灵</span>
+      <span class="speech-intent" id="intentChip">意图 · 待机</span>
+    </div>
+    <div class="speech-text" id="speechText"><span id="speechInner">你来了。我是鲸灵，DeepSeek 的鲸鱼娘。</span><span class="caret" id="caret">▍</span></div>
+    <div class="chat-log" id="chatLog" aria-label="最近对话记录"></div>
+    <div class="speech-foot">
+      <span id="speechMeta">本地对话 · 初代原型</span>
+      <span class="soundwave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+  </section>
+
+  <div class="userline" id="userline">
+    <span class="ul-tag">你</span>
+    <span class="ul-text" id="userText"></span>
+    <span class="asr-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+
+  <footer class="dock">
+    <div class="chips" id="chips">
+      <button class="chip" data-prompt="你是谁？">你是谁？</button>
+      <button class="chip" data-prompt="给我讲个冷笑话">讲个冷笑话</button>
+      <button class="chip" data-prompt="今天有点累">今天有点累</button>
+      <button class="chip" data-prompt="夸夸我">夸夸我</button>
+    </div>
+
+    <div class="inputbar">
+      <button class="mic" id="btnMic" title="点击说话" aria-label="语音输入">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
+        <span class="mic-ring"></span>
+      </button>
+      <input id="input" type="text" placeholder="和鲸灵说点什么…" autocomplete="off" maxlength="500" aria-label="对话输入框">
+      <button class="send" id="btnSend" aria-label="发送">
+        <span>发送</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 8 5 8-16-8Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="legal">ENTER 发送 · 语音识别/合成由浏览器提供（可能联网）· 仅开启大模型后对话文本会发往所配置的服务商 · 角色：鲸鱼娘</div>
+  </footer>
+
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <div>
+        <div class="panel-kicker">STAGE CONTROL</div>
+        <div class="panel-title" id="panelTitle" tabindex="-1">舞台控制</div>
+      </div>
+      <button class="panel-close" id="btnClosePanel" aria-label="关闭舞台控制">×</button>
+    </div>
+
+    <div class="panel-body">
+      <section class="panel-section">
+        <div class="ps-title">情绪</div>
+        <div class="mood-grid" id="moodGrid">
+          <button data-mood="neutral">平静</button>
+          <button data-mood="happy">开心</button>
+          <button data-mood="shy">害羞</button>
+          <button data-mood="thinking">思考</button>
+          <button data-mood="surprised">惊讶</button>
+          <button data-mood="sleepy">困倦</button>
+          <button data-mood="gentle">温柔</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="ps-title">互动</div>
+        <div class="action-row">
+          <button id="actBlink">眨个眼</button>
+          <button id="actLook">看镜头</button>
+          <button id="actBubble">冒个泡</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="ps-title">语音</div>
+        <label class="switch-row">
+          <span>语音合成 TTS</span>
+          <input type="checkbox" id="tgVoice" checked>
+          <i></i>
+        </label>
+        <label class="range-row">
+          <span>语速</span>
+          <input type="range" id="rgRate" min="0.8" max="1.25" step="0.01" value="1">
+          <em id="rateVal">1.00×</em>
+        </label>
+        <label class="range-row">
+          <span>口型幅度</span>
+          <input type="range" id="rgMouth" min="0.5" max="1.4" step="0.01" value="1">
+          <em id="mouthVal">1.00×</em>
+        </label>
+      </section>
+
+      <section class="panel-section">
+        <div class="ps-title">大模型</div>
+        <div class="llm-status" id="llmStatus"><span class="dot"></span>未连接 · 使用本地意图引擎</div>
+        <label class="field-row">
+          <span>接口</span>
+          <input id="llmEndpoint" type="text" value="/api/chat" spellcheck="false">
+        </label>
+        <label class="switch-row">
+          <span>用大模型增强对话</span>
+          <input type="checkbox" id="tgLLM">
+          <i></i>
+        </label>
+        <button class="wide-btn" id="btnTestLLM">测试连接</button>
+        <p class="ps-note">运行 <code>python server.py</code> 并配置 <code>LLM_API_KEY</code>，即可接入 DeepSeek 等 OpenAI 兼容模型。不接也能聊——本地意图引擎会兜底。</p>
+      </section>
+
+      <section class="panel-section">
+        <div class="ps-title">场景</div>
+        <label class="switch-row">
+          <span>视线跟随鼠标</span>
+          <input type="checkbox" id="tgGaze" checked>
+          <i></i>
+        </label>
+        <button class="wide-btn ghost" id="btnReset">重置记忆与对话</button>
+      </section>
+
+      <div class="panel-foot">鲸灵 0.2 · Web Speech / 可选 LLM 流式代理</div>
+    </div>
+  </aside>
+
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script type="module" src="js/vrm-avatar.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

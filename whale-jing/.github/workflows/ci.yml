@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Python unit tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Node unit tests
+        run: node --test tests/*.test.mjs
+
+      - name: Repo hygiene (no large / restricted tracked files)
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"]).decode("utf-8").splitlines()
+          restricted = [f for f in files if f.endswith((".vrm", ".rar")) or f.startswith("建模/")]
+          oversized = [(f, os.path.getsize(f)) for f in files if os.path.exists(f) and os.path.getsize(f) > 5 * 1024 * 1024]
+          if restricted:
+              print("Restricted assets tracked:", restricted)
+          if oversized:
+              print("Tracked files over 5MB:", oversized)
+          if restricted or oversized:
+              sys.exit(1)
+          print("Repo hygiene OK:", len(files), "tracked files")
+          PY
