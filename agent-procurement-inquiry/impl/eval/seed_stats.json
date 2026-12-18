@@ -1,0 +1,10 @@
+{
+  "scale": "small",
+  "supplier_count": 200,
+  "sku_count": 2000,
+  "supplier_sku_docs": 5000,
+  "expired_qualifications": 2,
+  "quote_tiers": 15000,
+  "price_history_rows": 6000,
+  "note": "程序化样例，非真实业务数据 / 非实测数字"
+}

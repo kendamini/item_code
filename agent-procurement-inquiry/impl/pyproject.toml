@@ -1,0 +1,25 @@
+# 智能采购询价 Agent 系统 · 复刻工程（uv 管理）
+# 依赖与 requirements.txt 保持一致；uv sync 后由 .venv + uv.lock 锁定可复现环境。
+# 本工程是脚本/模块集合（app / scripts / tests），不作为可安装包发布，故 package = false。
+
+[project]
+name = "qiyecaigou-agent"
+version = "0.1.0"
+description = "智能采购询价 Agent 系统 · 复刻工程（LangGraph + PostgreSQL + Elasticsearch + MCP）"
+requires-python = ">=3.11"
+
+dependencies = [
+    "langgraph>=0.2",
+    "langgraph-checkpoint-postgres>=2.0",
+    "psycopg[binary,pool]>=3.2",
+    "elasticsearch>=8.12,<9",
+    "pydantic>=2,<3",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "PyYAML>=6.0",
+    "mcp>=1.0",
+    "httpx>=0.27",
+]
+
+[tool.uv]
+package = false

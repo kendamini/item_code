@@ -1,0 +1,507 @@
+{
+  "frozen_testset": {
+    "train": [
+      {
+        "id": "q-0000",
+        "raw_query": "帮我问下 M8 不锈钢螺栓 1000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8",
+          "quantity": 1000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0001",
+        "raw_query": "帮我问下 M8×30 碳钢螺栓 2000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8×30",
+          "quantity": 2000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0002",
+        "raw_query": "帮我问下 M10 不锈钢螺栓 3000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M10",
+          "quantity": 3000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0003",
+        "raw_query": "帮我问下 M6 碳钢螺栓 4000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M6",
+          "quantity": 4000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0004",
+        "raw_query": "帮我问下 M12 不锈钢螺栓 5000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M12",
+          "quantity": 5000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0005",
+        "raw_query": "帮我问下 M8 碳钢螺栓 1000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8",
+          "quantity": 1000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0006",
+        "raw_query": "帮我问下 M8×30 不锈钢螺栓 2000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8×30",
+          "quantity": 2000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0007",
+        "raw_query": "帮我问下 M10 碳钢螺栓 3000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M10",
+          "quantity": 3000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0008",
+        "raw_query": "帮我问下 M6 不锈钢螺栓 4000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M6",
+          "quantity": 4000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0009",
+        "raw_query": "帮我问下 M12 碳钢螺栓 5000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M12",
+          "quantity": 5000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0010",
+        "raw_query": "帮我问下 M8 不锈钢螺栓 1000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8",
+          "quantity": 1000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0011",
+        "raw_query": "帮我问下 M8×30 碳钢螺栓 2000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8×30",
+          "quantity": 2000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0012",
+        "raw_query": "帮我问下 M10 不锈钢螺栓 3000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M10",
+          "quantity": 3000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0013",
+        "raw_query": "帮我问下 M6 碳钢螺栓 4000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M6",
+          "quantity": 4000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0014",
+        "raw_query": "帮我问下 M12 不锈钢螺栓 5000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M12",
+          "quantity": 5000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0015",
+        "raw_query": "帮我问下 M8 碳钢螺栓 1000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8",
+          "quantity": 1000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0016",
+        "raw_query": "帮我问下 M8×30 不锈钢螺栓 2000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8×30",
+          "quantity": 2000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0017",
+        "raw_query": "帮我问下 M10 碳钢螺栓 3000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M10",
+          "quantity": 3000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0018",
+        "raw_query": "帮我问下 M6 不锈钢螺栓 4000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M6",
+          "quantity": 4000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0019",
+        "raw_query": "帮我问下 M12 碳钢螺栓 5000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M12",
+          "quantity": 5000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0020",
+        "raw_query": "帮我问下 M8 不锈钢螺栓 1000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8",
+          "quantity": 1000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0021",
+        "raw_query": "帮我问下 M8×30 碳钢螺栓 2000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8×30",
+          "quantity": 2000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0022",
+        "raw_query": "帮我问下 M10 不锈钢螺栓 3000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M10",
+          "quantity": 3000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0023",
+        "raw_query": "帮我问下 M6 碳钢螺栓 4000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M6",
+          "quantity": 4000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0024",
+        "raw_query": "帮我问下 M12 不锈钢螺栓 5000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M12",
+          "quantity": 5000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0025",
+        "raw_query": "帮我问下 M8 碳钢螺栓 1000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8",
+          "quantity": 1000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0026",
+        "raw_query": "帮我问下 M8×30 不锈钢螺栓 2000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8×30",
+          "quantity": 2000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0027",
+        "raw_query": "帮我问下 M10 碳钢螺栓 3000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M10",
+          "quantity": 3000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0028",
+        "raw_query": "帮我问下 M6 不锈钢螺栓 4000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M6",
+          "quantity": 4000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0029",
+        "raw_query": "帮我问下 M12 碳钢螺栓 5000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M12",
+          "quantity": 5000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0030",
+        "raw_query": "帮我问下 M8 不锈钢螺栓 1000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8",
+          "quantity": 1000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0031",
+        "raw_query": "帮我问下 M8×30 碳钢螺栓 2000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8×30",
+          "quantity": 2000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      }
+    ],
+    "test": [
+      {
+        "id": "q-0032",
+        "raw_query": "帮我问下 M10 不锈钢螺栓 3000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M10",
+          "quantity": 3000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0033",
+        "raw_query": "帮我问下 M6 碳钢螺栓 4000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M6",
+          "quantity": 4000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0034",
+        "raw_query": "帮我问下 M12 不锈钢螺栓 5000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M12",
+          "quantity": 5000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0035",
+        "raw_query": "帮我问下 M8 碳钢螺栓 1000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8",
+          "quantity": 1000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0036",
+        "raw_query": "帮我问下 M8×30 不锈钢螺栓 2000 个，7 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M8×30",
+          "quantity": 2000,
+          "deadline_days": 7,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0037",
+        "raw_query": "帮我问下 M10 碳钢螺栓 3000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M10",
+          "quantity": 3000,
+          "deadline_days": 14,
+          "material": "碳钢"
+        }
+      },
+      {
+        "id": "q-0038",
+        "raw_query": "帮我问下 M6 不锈钢螺栓 4000 个，两周内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M6",
+          "quantity": 4000,
+          "deadline_days": 14,
+          "material": "不锈钢"
+        }
+      },
+      {
+        "id": "q-0039",
+        "raw_query": "帮我问下 M12 碳钢螺栓 5000 个，21 天内到货",
+        "golden": {
+          "category": "紧固件/螺栓",
+          "spec": "M12",
+          "quantity": 5000,
+          "deadline_days": 21,
+          "material": "碳钢"
+        }
+      }
+    ],
+    "stratified_by": "品类分层（演示）",
+    "holdout_ratio_b": null,
+    "kappa_b": null,
+    "frozen": true,
+    "isolated_from_tuning": true,
+    "note": "程序化演示集，非 500 条人工改写/双人标注实测集"
+  },
+  "gray_control": {
+    "baseline": "正则 + 规则模板",
+    "candidate": "Qwen3-8B structured output（队友模块，本人接住）",
+    "baseline_spec_hits": 8,
+    "on_same_holdout": true,
+    "candidate_scores": {
+      "field_level_accuracy": 0.5,
+      "whole_order_accuracy": 0.5,
+      "correct_fields": 20,
+      "total_fields": 40,
+      "caliber": "字段级，非整单全对率；离线机制演示，不是 91%/78% 实测口径"
+    },
+    "note": "基线 62.4% 是【A】口径，本对照只验机制，不报实测基线数字"
+  },
+  "p99_timing": {
+    "p99_ms": 0.027,
+    "samples": 5,
+    "start": "接单后进入 parse 节点",
+    "end": "同步阶段确定性计算完成（不含回价等待）",
+    "model_side_17s": "【A】口径，不是端到端；离线不产出该实测数字",
+    "three_minutes_account": "180s = 模型侧约 17s + 检索/归一化/单据渲染等确定性计算；不含回价等待",
+    "timing_boundaries_b": "TODO【B】计时起止点待确认"
+  },
+  "backtest_reconcile": {
+    "coverage": {
+      "manual_list": 12,
+      "system": 16,
+      "relative_improvement_a": 0.35,
+      "precise_ratio_12_to_16": 0.3333,
+      "denominator": "符合资质的供应商数（不是 8000 家）",
+      "caliber": "相对提升，不是绝对 35 个点；12→16 精确比值 33.3%，材料按约数表述 +35%"
+    },
+    "review_rate": {
+      "before": 1.0,
+      "after": 0.15,
+      "meaning": "15% 是异常单占比；从每单全量核对收敛到仅异常触发",
+      "absolute_drop_points": 85
+    },
+    "anomaly_flag_rate": "标红项全部转人工、不自动定标；标红率与复核率不是同一个数",
+    "false_positive_rate_b": null,
+    "backtest_orders_b": null,
+    "online_stat_window_b": null,
+    "note": "口径公式对账，非线上实测；【B】值明确标注待换，不以补全值冒充实测"
+  },
+  "b_todo": [
+    "eval_testset_size",
+    "eval_holdout_ratio",
+    "eval_agreement_kappa",
+    "eval_backtest_orders",
+    "eval_false_positive_rate",
+    "online_stat_window"
+  ],
+  "disclaimer": "全部为程序化样例 / 口径对账 / 离线机制演示，不是真实业务数据或实测数字"
+}

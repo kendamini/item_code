@@ -1,0 +1,75 @@
+{
+  "_comment": "supplier_sku_doc：供应商 × 可供物料粒度；对应主文档 3.2/7.2。机制为【A】，具体 mapping 为【C｜复刻设计】",
+  "settings": {
+    "number_of_shards": 3,
+    "refresh_interval": "1s",
+    "analysis": {
+      "analyzer": {
+        "ik_syn": {
+          "tokenizer": "ik_max_word",
+          "filter": ["lowercase", "sku_synonym"]
+        }
+      },
+      "filter": {
+        "sku_synonym": {
+          "type": "synonym_graph",
+          "synonyms_path": "analysis/sku_synonym.txt"
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "doc_id":           { "type": "keyword" },
+      "supplier_id":      { "type": "keyword" },
+      "sku_id":           { "type": "keyword" },
+      "category_path":    { "type": "keyword" },
+      "spec":             { "type": "keyword" },
+      "material":         { "type": "keyword" },
+      "name":             { "type": "text", "analyzer": "ik_syn", "search_analyzer": "ik_smart" },
+      "alias":            { "type": "text", "analyzer": "ik_syn" },
+      "qual_types":       { "type": "keyword" },
+      "qual_valid_to":    { "type": "date" },
+      "qual_expired":     { "type": "boolean" },
+      "cover_category":   { "type": "keyword" },
+      "max_payment_days": { "type": "integer" },
+      "region":           { "type": "keyword" },
+      "lead_days":        { "type": "integer" },
+      "performance_score":{ "type": "float" },
+      "price_snapshot":   { "type": "scaled_float", "scaling_factor": 100 },
+      "supply_scope":     { "type": "keyword" },
+      "updated_at":       { "type": "date" }
+    }
+  },
+  "_example_query": {
+    "size": 20,
+    "query": {
+      "bool": {
+        "must": [
+          { "multi_match": { "query": "M8 不锈钢螺栓", "fields": ["name^2", "alias", "spec"] } },
+          { "term": { "spec": "M8" } }
+        ],
+        "filter": [
+          { "term":  { "qual_expired": false } },
+          { "range": { "qual_valid_to": { "gte": "2026-07-01" } } },
+          { "terms": { "qual_types": ["ISO9001"] } },
+          { "terms": { "cover_category": ["紧固件/螺栓"] } },
+          { "terms": { "category_path": ["紧固件/螺栓"] } },
+          { "range": { "max_payment_days": { "lte": 60 } } },
+          { "range": { "lead_days": { "lte": 14 } } },
+          { "terms": { "region": ["华东", "华中"] } }
+        ]
+      }
+    },
+    "function_score": {
+      "field_value_factor": { "field": "performance_score", "factor": 1.2, "modifier": "sqrt" },
+      "boost_mode": "sum"
+    }
+  },
+  "_notes": [
+    "硬约束（资质类型/有效期/覆盖品类）走 filter 前置下推，不算分且走 filter cache",
+    "账期是排序因子不是硬约束；规格走 keyword term 精确匹配防 M8×30 与 M10 混淆",
+    "资质有效期每日增量重建过期标记；版本化索引 + 别名切换，不重新灌一遍",
+    "返回 Top20 是 20 家供应商，不是 20 个 SKU"
+  ]
+}

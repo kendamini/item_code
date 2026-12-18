@@ -1,0 +1,17 @@
+# 智能采购询价 Agent 系统 · 复刻工程依赖（对应手册 12.1）
+# 版本按 2026.06 项目起点选，避免技术发布穿越：Qwen3-8B 2025-04-29、LangGraph 2024-01。
+# Python >= 3.11 是环境前提，不是 pip 包（写进 requirements 会导致 pip 报 "Could not find a version that satisfies the requirement python>=3.11"）
+
+langgraph>=0.2
+langgraph-checkpoint-postgres>=2.0
+psycopg[binary,pool]>=3.2
+elasticsearch>=8.12,<9
+pydantic>=2,<3
+fastapi>=0.110
+uvicorn[standard]>=0.29
+PyYAML>=6.0
+mcp>=1.0
+httpx>=0.27
+
+# Qwen3-8B 私有化推理由 vLLM / LLaMA-Factory 在外部部署，不在本工程进程内。
+# 复刻允许 mock adapter（app/fields.py），不依赖任何闭源 API。

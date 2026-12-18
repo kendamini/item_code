@@ -1,0 +1,56 @@
+# 配置项（对应主文档 12.3）★ 由骨架 config.yaml 复制到 impl/ 后按手册扩展
+# 【A】= 材料确认口径；【B】= 补全待换；【C】= 复刻设计默认值
+# 阈值写在配置里而不是硬编码在图里；这些业务规则是队友/采购顾问定的，本人只接住，不揽设计。
+
+# ---------- 【A】业务阈值（材料确认，不得改动） ----------
+max_retry: 2                    # 【A】回退上限 2 次，超过转人工
+min_recall: 8                   # 【A】召回 < 8 家触发放宽（业务兜底值，非扫描结论）
+top_k: 20                       # 【A】Top20 = 20 家供应商，不是 20 个 SKU
+anomaly_threshold: 0.30         # 【A】偏离历史均价 30% 标红，按品类可配
+price_window_months: 12         # 【A】同规格近 12 个月、按采购量加权、与归一化后同口径
+qual_valid_filter: "valid_to >= 交付日"   # 【A】硬约束，绝不降低或后置放宽
+
+# ---------- 【B｜补全待换】一律配置项 + TODO，禁止编数、禁止写死 ----------
+# TODO【B】年化资金成本率 r：采购顾问/财务给定（材料标【填】）。手册 12.3 明确为 null，不硬编码。
+#   骨架起点曾填 0.08（材料 9.2 算例隐含的核对推定值），与手册 12.3 冲突 → 以手册为准还原 null。
+#   normalize.py 的 CAPITAL_RATE_R=0.08 仅用于复现 9.2 现场算例（A≈42,230 / B≈44,830），
+#   是算例自测常量，不是业务配置、不是实测口径。
+capital_rate_r: null
+# 以下评测口径材料均标【补全】/【填】，换不出实测就留 null 并在报告中标注「需核一下」：
+eval_testset_size: null          # TODO【B】冻结测试集条数（材料【补全】：500）
+eval_holdout_ratio: null         # TODO【B】按品类分层留出比（材料【补全】：8:2）
+eval_agreement_kappa: null      # TODO【B】双人标注一致性 κ（材料【补全】：0.87）
+eval_backtest_orders: null       # TODO【B】回测单数（材料【补全】：500）
+eval_false_positive_rate: null  # TODO【B】标红误报率（材料【补全】：12%，回测口径非线上实测）
+online_stat_window: null         # TODO【B】上线统计窗口/样本量（材料【填】，讲机制不报数）
+capital_rate_source: null        # TODO【B】r 的出处（财务/采购顾问给定值，待确认）
+
+# ---------- 【C】归一化开关与算例口径 ----------
+discount_mode: "compound"        # 幂次折现 total/(1+r)^(D/365)；保留 "linear" 线性开关（08 详答近似）
+tax_rate_default: 0.13          # 【A】13% 增值税（9.2 算例口径；实际税率取报价行 tax_rate）
+
+# ---------- 【C】放宽顺序（每次只改一个变量，记录 Recall 与覆盖率变化） ----------
+region_relax_order: ["同区", "邻近区", "全国"]
+category_relax_order: ["同品类", "上级品类"]
+
+# ---------- 【C】基础设施 ----------
+pg_dsn: "postgresql://user:pass@localhost:5432/qiyecaigou"
+es_hosts: ["http://localhost:9200"]
+es_index_alias: "supplier_sku"
+thread_id_ttl: "7d"             # checkpoint 保留周期，与业务对齐
+
+# ---------- 【A】红线：骨架固化，模型不能自己选绕过；价格越权不可逆 ----------
+gateway_must_pass: ["search_suppliers", "price_library", "qualification_master", "render_inquiry"]
+direct_call: ["归一化公式", "模板字段拼接", "条件边布尔判定"]
+
+# ---------- 【C】品类级行权限：身份服务端注入，绝不让模型传 user_id ----------
+row_permissions:
+  "紧固件/螺栓": ["purchase_role", "admin_role"]
+  "default": ["admin_role"]
+
+# ---------- 【C】Qwen3-8B 私有化（允许 mock adapter，不依赖闭源 API） ----------
+llm:
+  provider: "qwen3-8b-private"
+  adapter: "mock"              # mock | vllm_http
+  base_url: null               # TODO【B】私有化推理服务地址（vLLM）；mock 模式不需要
+  model: "Qwen3-8B"

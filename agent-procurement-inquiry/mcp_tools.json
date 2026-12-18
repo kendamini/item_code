@@ -1,0 +1,68 @@
+{
+  "_comment": "4 类原子 MCP tools；对应主文档 8.3。search_suppliers 为【A】材料给出的完整示例，其余为【C｜复刻设计】按同一规范补齐。统一错误结构 code + message + retryable。",
+  "tools": [
+    {
+      "name": "search_suppliers",
+      "description": "按品类、规格、数量、交期、资质、账期、地域过滤，召回候选供应商及报价；需要候选供应商时用，不需要历史成交价时别用（那是 price_library）",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category":         { "type": "string",  "description": "物料品类，如 紧固件/螺栓" },
+          "spec":             { "type": "string",  "description": "规格型号，如 M8×30" },
+          "quantity":         { "type": "integer", "description": "采购数量" },
+          "deadline_days":    { "type": "integer", "description": "交期天数（不是日期）" },
+          "qualifications":   { "type": "array", "items": { "type": "string" }, "description": "资质要求列表，如 ISO9001" },
+          "region":           { "type": "string",  "description": "地域偏好" },
+          "max_payment_days": { "type": "integer", "description": "可接受最大账期天数" }
+        },
+        "required": ["category", "quantity", "deadline_days"]
+      }
+    },
+    {
+      "name": "price_library",
+      "description": "查该规格近 12 个月、按采购量加权、与归一化后同口径的历史成交均价；用于异常检测基准，不用于取当前报价",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sku_id":        { "type": "string" },
+          "window_months": { "type": "integer" }
+        },
+        "required": ["sku_id"]
+      }
+    },
+    {
+      "name": "qualification_master",
+      "description": "查供应商资质类型、有效期、覆盖品类；按品类派生资质要求时用，不返回报价",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "supplier_id":   { "type": "string" },
+          "category_path": { "type": "string" }
+        },
+        "required": ["supplier_id", "category_path"]
+      }
+    },
+    {
+      "name": "render_inquiry",
+      "description": "把归一化对比表渲染成结构化询价单；写操作，需人审后调用，重复调用按幂等键返回首次结果",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "inquiry_id":        { "type": "string" },
+          "compare_table_ref": { "type": "string" },
+          "anomaly_flags_ref": { "type": "string" }
+        },
+        "required": ["inquiry_id", "compare_table_ref"]
+      }
+    }
+  ],
+  "_gateway_rules": {
+    "must_pass": ["search_suppliers", "price_library", "qualification_master", "render_inquiry"],
+    "direct_call": ["归一化公式", "模板字段拼接", "条件边布尔判定"],
+    "identity": "服务端注入，绝不让模型传 user_id",
+    "row_permission": "品类级行权限；越权返 403 并记审计，不降级放行",
+    "audit_fields": ["trace_id", "session_id", "user_id", "tool", "args_masked", "return_code", "cost_ms", "retried", "idem_key"],
+    "error_shape": { "code": "string", "message": "string", "retryable": "boolean" },
+    "note": "MCP 只管工具暴露与调用；权限、留痕、参数校验是网关层自己加的，不是协议自带"
+  }
+}

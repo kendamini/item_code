@@ -1,0 +1,26 @@
+# 配置项（对应主文档 12.3）
+# 【A】= 材料确认口径；【B】= 补全待换；【C】= 复刻设计默认值
+# 阈值写在配置里而不是硬编码在图里；这些是和采购顾问一起定的业务规则。
+
+max_retry: 2                    # 【A】回退上限 2 次，超过转人工
+min_recall: 8                   # 【A】召回 < 8 家触发放宽（业务兜底值，非扫描结论）
+top_k: 20                       # 【A】Top20，供应商粒度
+anomaly_threshold: 0.30         # 【A】偏离历史均价 30% 标红，按品类可配
+price_window_months: 12         # 【A】同规格近 12 个月、按采购量加权、与归一化后同口径
+capital_rate_r: 0.08            # 【核对推定】材料 04 算例隐含值；材料里标【填：采购顾问/财务给】，非实测
+                                # 幂次折现 (1+r)^(D/365) 为 04/05 主流；08 详答用线性 r×D/365，上场前定死一个
+qual_valid_filter: "valid_to >= 交付日"   # 【A】硬约束，绝不降低或后置放宽
+
+# 【C】放宽顺序（每次只改一个变量，记录 Recall 与覆盖率变化）
+region_relax_order: ["同区", "邻近区", "全国"]
+category_relax_order: ["同品类", "上级品类"]
+
+# 【C】基础设施
+pg_dsn: "postgresql://user:pass@localhost:5432/qiyecaigou"
+es_hosts: ["http://localhost:9200"]
+es_index_alias: "supplier_sku"
+thread_id_ttl: "7d"
+
+# 【A】红线：骨架固化，模型不能自己选绕过；价格越权不可逆
+gateway_must_pass: ["search_suppliers", "price_library", "qualification_master", "render_inquiry"]
+direct_call: ["归一化公式", "模板字段拼接", "条件边布尔判定"]
